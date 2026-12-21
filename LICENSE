@@ -19,6 +19,10 @@ Per richiedere un'autorizzazione apri una issue su
 https://github.com/andrearufo/modernxo/issues oppure contatta l'autore
 tramite il suo profilo GitHub (https://github.com/andrearufo).
 
+Fa eccezione il font Fredoka (© The Fredoka Project Authors), incluso nella
+build e distribuito con licenza SIL Open Font License 1.1
+(https://openfontlicense.org).
+
 IL SOFTWARE È FORNITO "COSÌ COM'È", SENZA GARANZIE DI ALCUN TIPO. IN NESSUN
 CASO L'AUTORE SARÀ RESPONSABILE PER DANNI DERIVANTI DAL SUO UTILIZZO.
 
@@ -39,6 +43,10 @@ including as a basis for derivative works.
 To request permission, open an issue at
 https://github.com/andrearufo/modernxo/issues or contact the author through
 their GitHub profile (https://github.com/andrearufo).
+
+The Fredoka font (© The Fredoka Project Authors), bundled in the build, is
+an exception: it is distributed under the SIL Open Font License 1.1
+(https://openfontlicense.org).
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT
 SHALL THE AUTHOR BE LIABLE FOR ANY DAMAGES ARISING FROM ITS USE.

@@ -10,7 +10,7 @@
     --gold: #ffd166;
     --radius: 22px;
     color-scheme: dark;
-    font-family: 'Fredoka', ui-rounded, system-ui, sans-serif;
+    font-family: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
     color: var(--text);
     background: var(--bg);
     -webkit-tap-highlight-color: transparent;

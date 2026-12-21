@@ -1,7 +1,7 @@
 // Offline: all'installazione salva la pagina e gli asset che referenzia.
 // Pagina: prima la rete (così gli aggiornamenti arrivano subito), poi la cache.
 // Asset (hash nel nome, quindi immutabili) e font: prima la cache, poi la rete.
-const CACHE = 'trisinfinito-v2'
+const CACHE = 'trisinfinito-v3'
 // Radice dell'app (es. /modernxo/ su GitHub Pages): tutti i percorsi sono relativi a questa.
 const ROOT = self.registration.scope
 
@@ -12,7 +12,13 @@ self.addEventListener('install', e => {
         const html = await res.clone().text()
         await cache.put(ROOT, res)
         const urls = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => new URL(m[1], ROOT).href)
-        await cache.addAll([...new Set(urls.filter(u => u.startsWith(ROOT)))])
+        const own = [...new Set(urls.filter(u => u.startsWith(ROOT)))]
+        await cache.addAll(own)
+        // Anche i file citati dai CSS (i font), così l'offline funziona già dalla prima visita.
+        for (const css of own.filter(u => u.endsWith('.css'))) {
+            const text = await (await cache.match(css)).text()
+            await cache.addAll([...new Set([...text.matchAll(/url\(["']?([^"')]+)/g)].map(m => new URL(m[1], css).href).filter(u => u.startsWith(ROOT)))])
+        }
         await self.skipWaiting()
     })())
 })
@@ -35,6 +41,7 @@ self.addEventListener('fetch', e => {
             return res
         }
         if (req.mode === 'navigate') return fetch(req).then(save).catch(() => cache.match(ROOT))
-        return (await cache.match(req)) ?? fetch(req).then(save)
+        // ignoreVary: alcuni server rispondono con "Vary: Origin" e i moduli JS inviano Origin.
+        return (await cache.match(req, { ignoreVary: true })) ?? fetch(req).then(save)
     })())
 })
