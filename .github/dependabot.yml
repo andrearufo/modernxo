@@ -1,0 +1,19 @@
+# Aggiornamenti automatici: una PR a settimana per ecosistema, con gli aggiornamenti
+# minori e patch raggruppati. Le PR di sicurezza arrivano subito, fuori calendario.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dipendenze:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      azioni:
+        patterns: ["*"]
