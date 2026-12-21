@@ -6,16 +6,17 @@
   "author": "Andrea Rufo",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
+    "dev": "vite",
+    "dev:lan": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
     "test": "node src/game.test.js"
   },
   "dependencies": {
-    "vue": "^3.5.45"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.10",
-    "vite": "^8.3.6"
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.5"
   }
 }

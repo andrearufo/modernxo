@@ -28,7 +28,8 @@ Il livello Difficile cerca 11 semimosse in avanti ed è di fatto perfetto; per q
 
 ```sh
 yarn          # installa
-yarn dev      # sviluppo (esposto in LAN, apri dal telefono)
+yarn dev      # sviluppo, solo su questo computer
+yarn dev:lan  # sviluppo esposto in rete locale, per provare dal telefono (solo su reti fidate)
 yarn test     # test del motore
 yarn build    # build di produzione in dist/
 ```
