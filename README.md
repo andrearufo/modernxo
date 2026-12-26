@@ -29,8 +29,10 @@ Il livello Difficile cerca 11 semimosse in avanti ed è di fatto perfetto; per q
 
 ## Privacy
 
-Il sito non contatta servizi di terzi: il font Fredoka è incluso nella build
-(da `@fontsource-variable/fredoka`), niente Google Fonts né analytics.
+Il font Fredoka è incluso nella build
+(da `@fontsource-variable/fredoka`), niente Google Fonts.
+Le visite sono contate con Cloudflare Web Analytics, senza cookie: riceve dati tecnici come indirizzo della pagina,
+provenienza, browser e tempi di caricamento.
 Le uniche cose salvate sul dispositivo sono le preferenze (modalità e difficoltà) e la cache offline.
 
 ## Comandi

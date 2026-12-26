@@ -1,7 +1,7 @@
 // Offline: all'installazione salva la pagina e gli asset che referenzia.
 // Pagina: prima la rete (così gli aggiornamenti arrivano subito), poi la cache.
 // Asset (hash nel nome, quindi immutabili) e font: prima la cache, poi la rete.
-const CACHE = 'trisinfinito-v3'
+const CACHE = 'trisinfinito-v4'
 // Radice dell'app (es. /modernxo/ su GitHub Pages): tutti i percorsi sono relativi a questa.
 const ROOT = self.registration.scope
 
@@ -33,7 +33,7 @@ self.addEventListener('activate', e => {
 // ponytail: gli asset delle versioni vecchie restano in cache; alza CACHE per ripulire se crescono troppo.
 self.addEventListener('fetch', e => {
     const req = e.request
-    if (req.method !== 'GET' || !req.url.startsWith('http')) return
+    if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return // solo risorse del sito, non l'analytics
     e.respondWith((async () => {
         const cache = await caches.open(CACHE)
         const save = res => {
